@@ -43,31 +43,40 @@ def _fake_llm(decisions: list[dict]):
 
 def test_basic_selection_and_sorting():
     """正常 JSON → 只保留 keep=true，按 score 降序，写回 ai_score/ai_reason。"""
-    articles = _make_articles(5)
+    cats = ["国际", "科技", "财经", "国际", "财经", "科技", "国际", "财经", "科技"]
+    articles = _make_articles(len(cats))
+    for article, category in zip(articles, cats):
+        article["category"] = category
     decisions = [
         {"id": 1, "keep": True,  "score": 7, "reason": "重要事件"},
         {"id": 2, "keep": False, "score": 3, "reason": "软文"},
         {"id": 3, "keep": True,  "score": 9, "reason": "突发要闻"},
         {"id": 4, "keep": True,  "score": 5, "reason": "值得关注"},
         {"id": 5, "keep": False, "score": 2, "reason": "无价值"},
+        {"id": 6, "keep": True,  "score": 4, "reason": "值得关注"},
+        {"id": 7, "keep": True,  "score": 8, "reason": "重要事件"},
+        {"id": 8, "keep": True,  "score": 6, "reason": "值得关注"},
+        {"id": 9, "keep": False, "score": 1, "reason": "无价值"},
     ]
     with patch("digest.triage._call_deepseek_once", _fake_llm(decisions)):
         result = triage_with_deepseek(articles)
 
-    assert len(result) == 3
+    assert len(result) == 6
     assert result[0]["ai_score"] == 9.0   # id=3 排第一
-    assert result[1]["ai_score"] == 7.0   # id=1 排第二
-    assert result[2]["ai_score"] == 5.0   # id=4 排第三
+    assert result[1]["ai_score"] == 8.0   # id=7 排第二
+    assert result[-1]["ai_score"] == 4.0  # id=6 排最后
     assert result[0]["ai_reason"] == "突发要闻"
-    # keep=false 的 id=2/5 不应出现
+    # keep=false 的 id=2/5/9 不应出现
     titles = [a["title"] for a in result]
     assert "新闻标题 2" not in titles
     assert "新闻标题 5" not in titles
+    assert "新闻标题 9" not in titles
 
 
 def test_json_in_markdown_fences():
     """LLM 把 JSON 包在 ```json ... ``` 里 → 正则依然能抠出来。"""
     articles = _make_articles(3)
+    articles[0]["category"], articles[1]["category"], articles[2]["category"] = "国际", "科技", "财经"
     decisions = [
         {"id": 1, "keep": True, "score": 8, "reason": "好"},
         {"id": 2, "keep": True, "score": 6, "reason": "一般"},
@@ -116,8 +125,10 @@ def test_llm_raises_falls_back():
 
 
 def test_coverage_rejects_thin_or_missing_category_selection():
-    articles = _make_articles(5)
-    with pytest.raises(SelectionCoverageError, match="主新闻仅 5 条.*缺少板块"):
+    from digest.config import MIN_MAIN_NEWS
+
+    articles = _make_articles(MIN_MAIN_NEWS - 1)
+    with pytest.raises(SelectionCoverageError, match=f"主新闻仅 {MIN_MAIN_NEWS - 1} 条.*缺少板块"):
         ensure_main_news_coverage(articles)
 
 
@@ -129,7 +140,9 @@ def test_coverage_accepts_complete_selection():
 
 
 def test_triage_backfills_when_llm_selects_only_seven_complete_articles():
-    """模型正常响应但只保留 7 条时，应从同批候选补足送达下限。"""
+    """模型正常响应但保留条数低于送达下限时，应从同批候选补足。"""
+    from digest.config import MIN_MAIN_NEWS
+
     categories = (
         ["国际"] * 3
         + ["科技"] * 2
@@ -142,15 +155,17 @@ def test_triage_backfills_when_llm_selects_only_seven_complete_articles():
     for article, category in zip(articles, categories):
         article["category"] = category
 
-    # 这是 2026-08-18 的实际故障形态：候选充足、分类齐全，但模型只 keep 7 条。
+    # 候选充足、分类齐全，但模型只 keep 3 条（低于 MIN_MAIN_NEWS）。
     decisions = [
-        {"id": i, "keep": i <= 7, "score": 9, "reason": "模型精选"}
+        {"id": i, "keep": i <= 3, "score": 9, "reason": "模型精选"}
         for i in range(1, len(articles) + 1)
     ]
     with patch("digest.triage._call_deepseek_once", _fake_llm(decisions)):
         result = triage_with_deepseek(articles)
 
-    assert len(result) == 8
+    from digest.config import FINAL_PICK
+
+    assert MIN_MAIN_NEWS <= len(result) <= FINAL_PICK
     ensure_main_news_coverage(result)
     assert any(
         article.get("triage_mode") == "coverage_backfill"

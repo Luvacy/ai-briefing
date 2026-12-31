@@ -57,8 +57,8 @@ class TestScoreImportance:
 
     def test_personal_keywords_adds_4(self):
         """命中个人雷达关键词应 +4"""
-        score = score_importance("New steam deck announced with rtx gpu", "", None)
-        # steam (+4) + rtx (+4) = 8
+        score = score_importance("France parliament protests over budget deficit", "", None)
+        # france/parliament/protest/budget/deficit 各 +4
         assert score >= 8, f"期望 ≥8，实际 {score}"
 
     def test_freshness_bonus(self):
@@ -135,7 +135,7 @@ class TestKeywordBoundaryMatching:
         """`ai` 不应被 'said' / 'again' / 'rain' 误命中。"""
         # 标题只含会让旧实现误匹配的词，不含真正的 AI 信号
         score = score_importance(
-            "President said it again on the campaign rain trail",
+            "He said it again on the campaign rain trail",
             "",
             None,
         )
@@ -158,7 +158,7 @@ class TestKeywordBoundaryMatching:
     def test_short_keyword_ev_does_not_match_every(self) -> None:
         """`ev` (+1) 不应被 'every' / 'even' / 'level' / 'never' 误命中。"""
         score = score_importance(
-            "Every level of government has never seen even one such case",
+            "Every level of the panel has never seen even one such case",
             "",
             None,
         )
