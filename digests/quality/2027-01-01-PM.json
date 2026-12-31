@@ -1,0 +1,54 @@
+{
+  "total_items": 9,
+  "items_with_unsupported_numbers": 1,
+  "unsupported_ratio": 0.1111111111111111,
+  "items": [
+    {
+      "article_id": "a1_535c0198476d06127982db40",
+      "has_unsupported_numbers": false,
+      "unsupported_list": []
+    },
+    {
+      "article_id": "a1_aaba8299f9155506920afb7b",
+      "has_unsupported_numbers": false,
+      "unsupported_list": []
+    },
+    {
+      "article_id": "a1_31c24329e56f1374e07db4f8",
+      "has_unsupported_numbers": false,
+      "unsupported_list": []
+    },
+    {
+      "article_id": "a1_fe28834685dd277f0206456c",
+      "has_unsupported_numbers": false,
+      "unsupported_list": []
+    },
+    {
+      "article_id": "a1_351a12a1dbafe9fca610d9c6",
+      "has_unsupported_numbers": false,
+      "unsupported_list": []
+    },
+    {
+      "article_id": "a1_7d9e2edd52808ee943d1b35e",
+      "has_unsupported_numbers": false,
+      "unsupported_list": []
+    },
+    {
+      "article_id": "a1_46710d5df2a26f8d6278e856",
+      "has_unsupported_numbers": true,
+      "unsupported_list": [
+        2.0
+      ]
+    },
+    {
+      "article_id": "a1_f47b2b13abb1b7738cf4b308",
+      "has_unsupported_numbers": false,
+      "unsupported_list": []
+    },
+    {
+      "article_id": "a1_68ac9c523958dea91ce9536a",
+      "has_unsupported_numbers": false,
+      "unsupported_list": []
+    }
+  ]
+}

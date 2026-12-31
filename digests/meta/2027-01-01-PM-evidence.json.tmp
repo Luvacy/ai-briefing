@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "date": "2027-01-01",
+  "session": "PM",
+  "items": [
+    {
+      "version": 1,
+      "id_scheme_version": 1,
+      "article_id": "a1_535c0198476d06127982db40",
+      "headline": "‘No war, no peace’? Iran braces for status quo even as renewed fighting looms",
+      "confirmed_facts": [
+        {
+          "fact_id": "f1",
+          "text": "Iran braces for status quo even as renewed fighting looms Trump is reportedly discussing options including new strikes against Iran as Tehran warns it is ‘ready for war’ 3-MIN READ3-MIN Listen Tom Hussainin Islamabad Iran is preparing for two more years of “no war, no peace” duri",
+          "source_id": "source:primary",
+          "captured_at": "2027-01-01T00:31:04.629568+08:00",
+          "content_sha256": "efc6fe787c7dffe41785f48cc528ae0a6dfe088d84732afe6ab2a03ca4f9dbd8",
+          "excerpt": "Iran braces for status quo even as renewed fighting looms Trump is reportedly discussing options including new strikes against Iran as Tehran warns it is ‘ready for war’ 3-MIN READ3-MIN Listen Tom Hussainin Islamabad Iran is preparing for two more years of “no war, no peace” duri",
+          "sentence_hash": "df1db81d4611996d8733d1e1b7568c1710b730895ded188d3e89f6960aca7293",
+          "anchors": [
+            "us"
+          ]
+        },
+        {
+          "fact_id": "f2",
+          "text": "Ali Alfoneh, a senior fellow at the Washington-based Arab Gulf States Institute, said even if Iran were prepared for the “no war, no peace” status quo to last until 2028, it could still raise the cost for the US through more attacks on shipping and other means in the coming month",
+          "source_id": "source:primary",
+          "captured_at": "2027-01-01T00:31:04.629607+08:00",
+          "content_sha256": "efc6fe787c7dffe41785f48cc528ae0a6dfe088d84732afe6ab2a03ca4f9dbd8",
+          "excerpt": "Ali Alfoneh, a senior fellow at the Washington-based Arab Gulf States Institute, said even if Iran were prepared for the “no war, no peace” status quo to last until 2028, it could still raise the cost for the US through more attacks on shipping and other means in the coming month",
+          "sentence_hash": "8b5f3ca41be9c9a8d2eb6a9967ec296a8c495f836a422889f665c7c6d21ac76b",
+          "anchors": [
+            "us",
+            "min"
+          ]
+        }
+      ],
+      "entities": [
+        "us",
+        "thursday",
+        "iran",
+        "trump",
+        "advertisement",
+        "president donald trump",
+        "ali alfoneh",
+        "arab gulf states institute",
+        "min",
+        "washington",
+        "middle east",
+        "tehran",
+        "listen\ntom hussainin islamabad\niran"
+      ],
+      "numbers": [],
+      "dates": [],
+      "unknowns": [
+        "缺少明确时间"
+      ],
+      "sources": [
+        {
+          "id": "source:primary",
+          "role": "primary",
+          "publisher": "SCMP",
+          "url": "https://www.scmp.com/week-asia/politics/article/3379989/no-war-no-peace-iran-braces-status-quo-even-renewed-fighting-looms",
+          "canonical_url": null,
+          "hostname": "www.scmp.com",
+          "content_level": "fulltext",
+          "trust_tier": "secondary",
+          "captured_at": "2027-01-01T00:31:04.628094+08:00",
+          "content_sha256": "efc6fe787c7dffe41785f48cc528ae0a6dfe088d84732afe6ab2a03ca4f9dbd8"
+        },
+        {
+          "id": "source:corroboration:0",
+          "role": "corroboration",
+          "publisher": "Unknown",
+          "url": "",
+          "canonical_url": null,
+          "hostname": "",
+          "content_level": "headline",
+          "trust_tier": "unknown",
+          "captured_at": "2027-01-01T00:31:04.628205+08:00",
+          "content_sha256": "1e1af86e8393ce3863771746af47a6436d0a31759c5665d0f3f2d57d1c8db6a7"
+        },
+        {
+          "id": "source:corroboration:1",
+          "role": "corroboration",
+          "publisher": "Unknown",
+          "url": "",
+          "canonical_url": null,
+          "hostname": "",
+          "content_level": "headline",
+          "trust_tier": "unknown",
+          "captured_at": "2027-01-01T00:31:04.628226+08:00",
+          "content_sha256": "f3bd7f410ce2428bae6fcac1a2dfb9092d1aec0d0e2e438cdf35dd7f3048eea1"
+        },
+        {
+          "id": "source:corroboration:2",
+          "role": "corroboration",
+          "publisher": "Unknown",
+          "url": "",
+          "canonical_url": null,
+          "hostname": "",
+          "content_level": "headline",
+          "trust_tier": "unknown",
+          "captured_at": "2027-01-01T00:31:04.628254+08:00",
+          "content_sha256": "6f94399b1b88e1c28a673e3485cb285c25d295aa0ae96ea5d484d21d267a45dd"
+        },
+        {
+          "id": "source:corroboration:3",
+          "role": "corroboration",
+          "publisher": "Unknown",
+          "url": "",
+          "canonical_url": null,
+          "hostname": "",
+          "content_level": "headline",
+          "trust_tier": "unknown",
+          "captured_at": "2027-01-01T00:31:04.628263+08:00",
+          "content_sha256": "e77d4438da13874a87f3e3461dbc7ed00b47014c9db8007d84a6380bb8d096d4"
+        }
+      ],
+      "coverage": {
+        "has_fulltext": true,
+        "has_multiple_sources": true,
+        "fact_count": 2,
+        "anchor_count": 13
+      },
+      "summary": "Iran is preparing for two more years of “no war, no peace” during the remainder of President Donald Trump’s term as it seeks to weaken the US capacity to resume large-scale hostilities, according to a regional security analyst.\nThe fragile stalemate between the two combatants could soon unravel, however, with Trump reportedly weighing a resumption of major military operations against Iran and Tehran warning on Thursday that renewed fighting could engulf the wider Middle East.\nAli Alfoneh, a...",
+      "category": "国际",
+      "published_at": 

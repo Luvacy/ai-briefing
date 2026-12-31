@@ -1,18 +1,13 @@
 {
-  "updated": "2026-08-24 16:04",
+  "updated": "2027-01-01 00:36",
   "retention_days": 30,
   "history": {
-    "2026-08-24": [
-      "public-apis/public-apis",
-      "MeteorNOX/DeepSeek-Balance-Whale-Widget",
-      "MengTo/threeui",
-      "wang2122/sprix-sage-router",
-      "EbookFoundation/free-programming-books",
-      "freeCodeCamp/freeCodeCamp",
-      "vvxw/deploy-vercel",
-      "duty1g/x64dbg-mcp-server",
-      "s1dashu/ip-as-logo-skill",
-      "sindresorhus/awesome"
+    "2027-01-01": [
+      "codecrafters-io/build-your-own-x",
+      "zhinea/tinydroid",
+      "DeadInternetStudios/wet-pixels",
+      "morluto/rea",
+      "everettjf/PocketNT"
     ]
   }
 }

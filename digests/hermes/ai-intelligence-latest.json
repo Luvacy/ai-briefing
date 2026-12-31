@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "date": "2026-08-24",
-  "generated_at": "2026-08-24T08:04:08.574031+00:00",
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T16:36:29.892330+00:00",
   "sources": {
     "daily_news_digest": {
       "status": "missing",
-      "path": "/home/runner/work/daily-news-digest/daily-news-digest/digests/hermes/2026-08-24-AM.json"
+      "path": "/home/runner/work/ai-briefing/ai-briefing/digests/hermes/2026-12-31-AM.json"
     },
     "youtube_digest": {
       "status": "missing",
-      "path": "D:\\Documents\\youtube-digest/digests/hermes/2026-08-24.json",
+      "path": "D:\\Documents\\youtube-digest/digests/hermes/2026-12-31.json",
       "previous_night_status": "missing",
-      "previous_night_path": "D:\\Documents\\youtube-digest/digests/hermes/2026-08-23.json"
+      "previous_night_path": "D:\\Documents\\youtube-digest/digests/hermes/2026-12-30.json"
     },
     "llm_wiki": {
       "status": "missing",
