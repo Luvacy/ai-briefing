@@ -31,7 +31,7 @@ SIGNALS_FILE = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
     "signals.txt",
 )
-SIGNALS_ENABLED = True
+SIGNALS_ENABLED = False
 SIGNALS_MODEL = "deepseek-flash"
 SIGNALS_MAX_PER_FEED = 3
 SIGNALS_TOP_N = 3              # 每期推送几条

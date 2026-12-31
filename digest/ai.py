@@ -16,7 +16,7 @@ from datetime import datetime
 
 import requests
 
-from .config import TZ, BATCH_SIZE, _PERSONAL_RE
+from .config import TZ, BATCH_SIZE, GEN_MODEL, _PERSONAL_RE
 from .factcheck import build_factcheck_notes, sanity_check_output
 from .storage import load_recent_digests
 
@@ -351,7 +351,7 @@ def summarize_with_deepseek(articles: list[dict]) -> str:
             user_prompt += f"\n{recent_digests}\n"
         user_prompt += f"\n{articles_text}"
 
-        data = _call_deepseek_once(system_prompt, user_prompt)
+        data = _call_deepseek_once(system_prompt, user_prompt, model=GEN_MODEL)
         content = data["choices"][0]["message"]["content"]
         log.info(f"DeepSeek 返回 {len(content)} 字")
         _log_sanity(content)
@@ -378,7 +378,7 @@ def summarize_with_deepseek(articles: list[dict]) -> str:
             user_prompt += f"\n{recent_digests}\n"
         user_prompt += f"\n{articles_text}"
 
-        data = _call_deepseek_once(system_prompt, user_prompt, max_tokens=8000)
+        data = _call_deepseek_once(system_prompt, user_prompt, max_tokens=8000, model=GEN_MODEL)
         text = data["choices"][0]["message"]["content"]
         log.info(f"  第 {bi} 批返回 {len(text)} 字")
         batch_outputs.append(text)
@@ -455,6 +455,7 @@ def summarize_with_deepseek(articles: list[dict]) -> str:
         "你是资深新闻主编，只需输出导语和结语。不要输出新闻正文，必须用 {{NEWS}} 占位符原样替代！",
         merge_prompt,
         max_tokens=8000,
+        model=GEN_MODEL,
     )
     final_output = data["choices"][0]["message"]["content"]
 

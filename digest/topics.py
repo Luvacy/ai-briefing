@@ -10,7 +10,7 @@ import logging
 from datetime import datetime
 
 from .ai import _call_deepseek_once
-from .config import TRIAGE_MODEL, TZ, TOPIC_PLATFORM
+from .config import TRIAGE_MODEL, TZ, TOPIC_PLATFORM, TOPICS_ENABLED
 
 log = logging.getLogger(__name__)
 
@@ -66,6 +66,9 @@ _TOPICS_SYSTEM = """你是一位短视频/公众号内容策划专家。基于�
 
 def generate_topics(articles: list[dict], gaps: list[dict]) -> str:
     """调 R1 生成 3 个自媒体选题。失败返回空串，绝不抛异常。"""
+    if not TOPICS_ENABLED:
+        return ""
+
     if not articles and not gaps:
         return ""
 

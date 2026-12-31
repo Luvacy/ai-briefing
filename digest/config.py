@@ -61,6 +61,7 @@ FINAL_PICK = 9                           # triage 精选后最终保留条数
 MIN_MAIN_NEWS = 5                        # 低于此数不发送半成品晨报
 REQUIRED_MAIN_CATEGORIES = ("国际", "科技", "财经")
 TRIAGE_MODEL = "deepseek-v4-pro"         # 决策环节用 V4-Pro 思考模式（吃判断力）
+GEN_MODEL = "deepseek-flash"             # 正文生成/合并用 Flash：输出 token 占比大，换 Flash 省 ~70%
 SCOUT_MODEL = "deepseek-flash"        # 侦察兵 ReAct 循环用 V4-Flash 思考模式（多轮）
 SCOUT_ENABLED = True                     # 侦察兵总开关，想省钱临时关掉改 False
 SCOUT_MAX_ROUNDS = 6                     # ReAct 最多循环轮数
@@ -111,7 +112,7 @@ FEED_FETCH_WORKERS = 8
 
 # ── 分批阈值：每批最多发多少条给 DeepSeek ──
 # 太多条 → prompt 大 → 服务端超时掐断。拆成小批每批独立写，最后拼起来。
-BATCH_SIZE = 7
+BATCH_SIZE = 9
 
 # ═══════════════════════════════════════════════════
 #  RSS 新闻源（国际要闻 + 科技/AI + 财经市场）
@@ -437,7 +438,8 @@ TITLE_STOPWORDS = {
 # ═══════════════════════════════════════════════════
 #  GitHub 热榜板块（独立板块，每期 5 条，不参与主新闻打分竞争）
 # ═══════════════════════════════════════════════════
-GITHUB_ENABLED = True                          # 板块总开关
+GITHUB_ENABLED = False                         # 板块总开关（已关：与读者的国际新闻目标无关）
+TOPICS_ENABLED = False                         # 自媒体选题板块开关（已关：省一次 Pro 调用）
 GITHUB_MODEL = "deepseek-flash"             # 中文一句话用 V4-Flash 思考模式
 GITHUB_QUOTA = {"rising": 3, "veteran": 2}     # 黑马/老牌配比，和 = 5
 GITHUB_RISING_DAYS = 7                          # 黑马：created 近 N 天
@@ -473,7 +475,7 @@ SEMANTIC_SUMMARY_CHARS = 120
 # 成稿后让 DeepSeek 打分，低于阈值带着问题清单重写一次。
 # 重写后做「来源数不降 + 长度不暴跌」硬校验，破格式就弃用——质量增强绝不阻断推送。
 SELF_CRITIQUE_ENABLED = True
-CRITIQUE_MODEL = "deepseek-v4-pro"   # 裁判吃判断力，用 V4-Pro 思考模式
+CRITIQUE_MODEL = "deepseek-flash"     # 自评/修订用 Flash（要读全文，Pro 太贵）
 REWRITE_THRESHOLD = 6.0              # overall < 此分触发重写（保守起步，少重写省 token）
 REWRITE_MAX = 1                      # 最多重写次数（防烧钱/死循环）
 
@@ -517,7 +519,7 @@ DENSITY_MIN_FACTS = 2            # 数字 + 专有名词最少事实点
 EVIDENCE_CARDS_ENABLED = True
 EVIDENCE_MAX_FACTS = 6
 EVIDENCE_MIN_ANCHORS = 1
-EVIDENCE_TEXT_MAX_CHARS = 3200
+EVIDENCE_TEXT_MAX_CHARS = 1600
 
 EVIDENCE_VALIDATION_ENABLED = True
 EVIDENCE_VALIDATION_MODE = "observe"   # observe | enforce
