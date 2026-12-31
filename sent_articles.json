@@ -1,24 +1,32 @@
 {
-  "updated": "2027-01-01 00:36",
+  "updated": "2027-01-01 00:49",
   "retention_days": 7,
   "last_session": "PM",
-  "last_push_timestamp": 1798734989.889891,
+  "last_push_timestamp": 1798735769.99017,
   "history": {
     "2027-01-01": [
-      "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOEVIUWxKaG53UXROWGlEUllCOU5lZWZiX1JVbGFTZHVxN21rNGRUR0gxd0g3c3hHWEUtcmU3SWFEQi16VUNJNmJQSWFCSllxRFdrTmRRekhsd0xwRWM0THo2RUgwaTJzSVJwa2FyTWc0WC1kSTB5LTJpZEZQS19iR0I0TFE2Q1E1TTNUNTVCMlg0OE5VbV9iSkplY3dlczVqdVdOaGMwbUtYVjdhNHB4NHZGMlk?oc=5",
-      "https://github.com/OpenBMB/VoxCPM",
-      "https://www.scmp.com/news/china/military/article/3379954/what-do-us-militarys-2026-advances-mean-its-arms-race-china",
       "https://www.scmp.com/week-asia/politics/article/3379989/no-war-no-peace-iran-braces-status-quo-even-renewed-fighting-looms",
+      "https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893?syn-25a6b1a6=1",
+      "https://www.scmp.com/opinion/world-opinion/article/3379715/china-hawkish-us-congress-will-test-american-dream-asian-americans",
+      "https://www.scmp.com/news/china/military/article/3379954/what-do-us-militarys-2026-advances-mean-its-arms-race-china",
+      "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
+      "https://www.aljazeera.com/news/2026/12/31/russia-ukraine-accuse-each-other-of-truce-breaches-swap-700-prisoners?traffic_source=rss",
+      "https://www.theguardian.com/world/2026/dec/31/30-years-anc-domination-south-african-politics-fading",
+      "https://www.tomshardware.com/tech-industry/data-centers/smuggling-operation-sets-fire-to-data-center-as-part-of-ploy-to-move-nvidia-ai-chips-into-china-chips-allegedly-sold-at-a-50-percent-markup-fire-erases-paper-trail",
+      "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOEVIUWxKaG53UXROWGlEUllCOU5lZWZiX1JVbGFTZHVxN21rNGRUR0gxd0g3c3hHWEUtcmU3SWFEQi16VUNJNmJQSWFCSllxRFdrTmRRekhsd0xwRWM0THo2RUgwaTJzSVJwa2FyTWc0WC1kSTB5LTJpZEZQS19iR0I0TFE2Q1E1TTNUNTVCMlg0OE5VbV9iSkplY3dlczVqdVdOaGMwbUtYVjdhNHB4NHZGMlk?oc=5",
       "https://news.google.com/rss/articles/CBMisAFBVV95cUxQeVRmQ1JqMkJzblBfcnlpcVFJdWhTdW1pT2hnZFptelZtTEpyaV9YWFp4TkU1LUdHQjhVVHFvbW5fZm42ZnpmRmlWS1pCbE1aMng3Mk1sRk1KLUNRLU9EQWJWVFZLUHhHcnY5YXE1Q2FCSHNYdEhyODNnQWlpMDZxaktfcUVRY3ZiS01xSzRjQkF2OGVOU053dkZyb0lSYnp5ZlJUT2FpaWtFcmtGeUk2TA?oc=5",
       "https://www.scmp.com/news/china/politics/article/3379986/new-years-speech-xi-focuses-china-key-communist-party-congress",
-      "https://www.tomshardware.com/tech-industry/data-centers/smuggling-operation-sets-fire-to-data-center-as-part-of-ploy-to-move-nvidia-ai-chips-into-china-chips-allegedly-sold-at-a-50-percent-markup-fire-erases-paper-trail",
-      "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-      "https://www.cnbc.com/2026/12/31/houthi-mine-red-sea-saudi-arabia-iran-war.html"
+      "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
+      "https://github.com/OpenBMB/VoxCPM",
+      "https://wccftech.com/are-frontier-ai-models-getting-dumber-gpt-6-3-astra-gemini-neon-claude-users-report-sharp-quality-drops-with-some-evidence-to-back-them-up/",
+      "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMkRPS2diRjlvVkpKdlBydDFvbkxaSDEta00xOFJqa2tMVHM0TC1vMFJHX3FsLTJ6RlF5RzZrLVNxNFlERGlRZVY5VWtraWFwSXlzS0RiRjVyenVXU1R0UmhTY1p6WGtTczdrTS1Ga0txQUNsUzNUZXBXUTdSWFhPYnNHM3BOZWRLM216RjJnVUJDbDZfSnZtRER5bllxanhodWllcg?oc=5",
+      "https://www.cnbc.com/2026/12/31/houthi-mine-red-sea-saudi-arabia-iran-war.html",
+      "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
     ]
   },
   "delivery_runs": {
     "2027-01-01-PM": {
-      "delivered_at": "2027-01-01T00:36:29.891827+08:00",
+      "delivered_at": "2027-01-01T00:49:29.992424+08:00",
       "evidence_status": "missing",
       "quality_status": "present",
       "artifact_bundle_status": "missing"

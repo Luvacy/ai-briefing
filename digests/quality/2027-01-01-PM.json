@@ -1,52 +1,47 @@
 {
-  "total_items": 9,
+  "total_items": 8,
   "items_with_unsupported_numbers": 1,
-  "unsupported_ratio": 0.1111111111111111,
+  "unsupported_ratio": 0.125,
   "items": [
     {
-      "article_id": "a1_535c0198476d06127982db40",
+      "article_id": "a1_790d3e8c62b0ea417d2ea9d1",
       "has_unsupported_numbers": false,
       "unsupported_list": []
     },
     {
-      "article_id": "a1_aaba8299f9155506920afb7b",
+      "article_id": "a1_80569d7892664a3a67114a37",
       "has_unsupported_numbers": false,
       "unsupported_list": []
     },
     {
-      "article_id": "a1_31c24329e56f1374e07db4f8",
+      "article_id": "a1_97d956c7637ccc444b183bf2",
       "has_unsupported_numbers": false,
       "unsupported_list": []
     },
     {
-      "article_id": "a1_fe28834685dd277f0206456c",
+      "article_id": "a1_5eef4701d0a98b8a6f88cb06",
       "has_unsupported_numbers": false,
       "unsupported_list": []
     },
     {
-      "article_id": "a1_351a12a1dbafe9fca610d9c6",
-      "has_unsupported_numbers": false,
-      "unsupported_list": []
-    },
-    {
-      "article_id": "a1_7d9e2edd52808ee943d1b35e",
-      "has_unsupported_numbers": false,
-      "unsupported_list": []
-    },
-    {
-      "article_id": "a1_46710d5df2a26f8d6278e856",
+      "article_id": "a1_f22b1a97432fe60365a4b616",
       "has_unsupported_numbers": true,
       "unsupported_list": [
-        2.0
+        6.0
       ]
     },
     {
-      "article_id": "a1_f47b2b13abb1b7738cf4b308",
+      "article_id": "a1_408c5f4de3a079123c5f18a3",
       "has_unsupported_numbers": false,
       "unsupported_list": []
     },
     {
-      "article_id": "a1_68ac9c523958dea91ce9536a",
+      "article_id": "a1_c41879a9e58338150a9e08c1",
+      "has_unsupported_numbers": false,
+      "unsupported_list": []
+    },
+    {
+      "article_id": "a1_04b738e9e9ba80a457810fe4",
       "has_unsupported_numbers": false,
       "unsupported_list": []
     }
