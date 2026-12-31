@@ -32,7 +32,7 @@ SIGNALS_FILE = os.path.join(
     "signals.txt",
 )
 SIGNALS_ENABLED = True
-SIGNALS_MODEL = "deepseek-v4-flash"
+SIGNALS_MODEL = "deepseek-flash"
 SIGNALS_MAX_PER_FEED = 3
 SIGNALS_TOP_N = 3              # 每期推送几条
 SIGNALS_TIME_WINDOW_HOURS = 72  # newsletter 更新慢，放长窗口

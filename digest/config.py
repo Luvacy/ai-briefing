@@ -57,11 +57,11 @@ SLOW_WINDOW_HOURS = 72
 #  决策侦察兵参数（Task 0 地基：供后续任务使用）
 # ═══════════════════════════════════════════════════
 
-FINAL_PICK = 13                          # triage 精选后最终保留条数
-MIN_MAIN_NEWS = 8                        # 低于此数不发送半成品晨报
+FINAL_PICK = 9                           # triage 精选后最终保留条数
+MIN_MAIN_NEWS = 5                        # 低于此数不发送半成品晨报
 REQUIRED_MAIN_CATEGORIES = ("国际", "科技", "财经")
 TRIAGE_MODEL = "deepseek-v4-pro"         # 决策环节用 V4-Pro 思考模式（吃判断力）
-SCOUT_MODEL = "deepseek-v4-flash"        # 侦察兵 ReAct 循环用 V4-Flash 思考模式（多轮）
+SCOUT_MODEL = "deepseek-flash"        # 侦察兵 ReAct 循环用 V4-Flash 思考模式（多轮）
 SCOUT_ENABLED = True                     # 侦察兵总开关，想省钱临时关掉改 False
 SCOUT_MAX_ROUNDS = 6                     # ReAct 最多循环轮数
 SCOUT_MAX_TOOL_CALLS = 10               # 工具调用总次数上限
@@ -74,7 +74,7 @@ TOPIC_PLATFORM = "短视频/公众号通用"      # 自媒体选题平台口吻
 #  生物前沿单槽参数（独立板块，每期精确 1 条，不参与主新闻打分竞争）
 # ═══════════════════════════════════════════════════
 BIO_ENABLED = True                       # 生物板块总开关
-BIO_MODEL = "deepseek-v4-flash"          # 生物一句话概括用 V4-Flash 思考模式
+BIO_MODEL = "deepseek-flash"          # 生物一句话概括用 V4-Flash 思考模式
 BIO_TIME_WINDOW_HOURS = 72               # 科研报道更新慢，时间窗放宽到 72h
 BIO_MAX_PER_FEED = 6                      # 每个生物源最多取几条进候选
 
@@ -84,7 +84,7 @@ BIO_MAX_PER_FEED = 6                      # 每个生物源最多取几条进候
 # 这样个人雷达/金融的 +4 只在本类内部争座次，科技/财经再热也挤不掉「国际」的名额。
 #
 # CATEGORY_QUOTA：最终各类「上限」，之和 = FINAL_PICK(13)。某类当天不够就留空，绝不让别类来抢。
-CATEGORY_QUOTA = {"国际": 6, "科技": 4, "财经": 3}
+CATEGORY_QUOTA = {"国际": 4, "科技": 2, "财经": 3}
 # CATEGORY_FLOOR：硬新闻「下限」——国际(地缘)/财经(宏观)必须覆盖；入选不足时从【本类】候选补足，不跨类。
 CATEGORY_FLOOR = {"国际": 3, "财经": 2}
 # 粗筛候选阶段：每类预留「配额 × 倍数」条进 AI 精选（给 R1 留挑选余地，仍是分桶不跨类）。
@@ -225,22 +225,18 @@ LOW_VALUE_KEYWORDS = [
 
 # 个人雷达：读者私人关注领域，命中 +4（高于任何通用信号）
 PERSONAL_KEYWORDS = [
-    # 游戏 / 硬件
-    "steam", "valve", "unreal engine", "unity",
-    "rtx", "radeon", "dlss", "gpu price",
-    # AI 编程 / 开源模型
-    "claude code", "cursor", "copilot", "open source model",
-    "local llm", "ollama", "fine-tuning", "api price",
-    # AI Agent / 前沿 LLM
-    "ai agent", "agentic", "multi-agent", "mcp", "tool calling",
-    "function calling", "rag", "langchain", "langgraph",
-    "crewai", "llama", "mistral", "vector database",
-    "chain of thought", "prompt engineering", "rlhf",
-    # 前沿科技 / CS
-    "rust", "compiler", "wasm", "risc-v", "linux kernel",
-    "postgresql", "distributed", "protocol", "cryptography",
-    "programming language", "llvm", "typescript",
-    "reverse engineering", "emulator",
+    # 国际政治 / 地缘（命中 +4，优先推给你）
+    "election", "parliament", "president", "prime minister", "government",
+    "protest", "strike", "austerity", "budget", "deficit", "debt",
+    "sanctions", "tariff", "trade war", "nato", "european union", "eu",
+    "ukraine", "russia", "china", "beijing", "trump", "white house",
+    "congress", "supreme court", "immigration", "far-right", "populism",
+    "referendum", "ceasefire", "middle east", "israel", "gaza", "iran",
+    "india", "japan", "south korea", "britain", "uk", "germany", "france",
+    "french", "g7", "g20", "united nations", "coup", "coalition",
+    # 中文标题同样生效
+    "中国", "欧洲", "法国", "德国", "英国", "美国", "俄罗斯", "乌克兰",
+    "中东", "以色列", "伊朗", "日本", "韩国", "印度", "欧盟", "选举", "抗议",
 ]
 
 # 个人金融喜好：偏「投资 / 理财」视角——币圈 + 股票 + 个人理财，整个金融范畴都算。
@@ -248,18 +244,15 @@ PERSONAL_KEYWORDS = [
 # 安全性：因为「选稿」改成了分类硬分桶（见 CATEGORY_QUOTA），金融 +4 只在财经桶内部排座次，
 # 不会把国际/科技的名额挤掉——所以可以放心把金融加分调到和个人雷达一样高。
 PERSONAL_FINANCE_KEYWORDS = [
-    # 币圈 / Web3
-    "crypto", "bitcoin", "btc", "ethereum", "eth", "blockchain",
-    "defi", "web3", "solana", "stablecoin", "altcoin", "memecoin",
-    "halving", "on-chain", "crypto etf", "spot etf",
-    # 股票 / 投资标的
-    "stocks", "ipo", "buyback", "dividend", "nasdaq", "s&p 500",
-    "etf", "index fund", "mutual fund", "hedge fund", "reit",
-    "short squeeze", "options trading", "tokenization", "valuation",
-    # 个人理财 / 财富管理
-    "personal finance", "wealth management", "passive income",
-    "401k", "roth ira", "brokerage", "portfolio",
-    "asset allocation", "financial freedom",
+    # 宏观：通胀 / 利率 / 央行 / 财政 / 贸易
+    "inflation", "interest rate", "central bank", "federal reserve", "fed",
+    "ecb", "bank of japan", "bond", "yield", "recession", "gdp",
+    "unemployment", "debt ceiling", "imf", "world bank", "oil price",
+    "opec", "gold price", "currency", "exchange rate", "budget deficit",
+    "public debt", "austerity", "tariff", "trade deficit", "supply chain",
+    # 市场与资产
+    "stocks", "ipo", "dividend", "nasdaq", "s&p 500", "etf", "valuation",
+    "hedge fund", "portfolio", "asset allocation",
 ]
 
 # 个人喜好合集：个人雷达 + 个人金融，一起喂给 _PERSONAL_RE（同为 +4）。
@@ -274,12 +267,12 @@ PERSONAL_ALL_KEYWORDS = PERSONAL_KEYWORDS + PERSONAL_FINANCE_KEYWORDS
 # 需要一段「人话」才能理解该替谁去挖信息差。两者必须是同一个人——否则侦察兵搜的
 # 人设会比粗筛打分的人设窄（历史上 scout 只写了「游戏+AI编程」，漏了 Agent/前沿CS/币圈）。
 # 改读者口味时，关键词表与这段画像一起改，保持同步。scout.py 直接 import 这个常量。
-READER_PROFILE = """一位身处中国的硬核技术读者，关注领域（按个人喜好排序）：
-· 硬核 PC 游戏 / MOD 玩家：Steam/Valve、显卡（RTX/Radeon/DLSS、GPU 价格）、游戏引擎（Unreal/Unity）。
-· 正在学 AI 编程：Claude Code/Cursor/Copilot、本地大模型（Ollama/开源模型）、微调、API 定价。
-· AI Agent / 前沿 LLM：agentic、multi-agent、MCP、工具调用/function calling、RAG、LangChain/LangGraph、prompt engineering。
-· 前沿科技 / CS：Rust、编译器/LLVM、WASM、RISC-V、Linux 内核、分布式系统、密码学、逆向工程、模拟器。
-· 金融 / 投资 / 理财（偏个人投资视角，整个金融范畴都关注）：币圈（比特币/以太坊/DeFi/Web3/稳定币/链上动态）、股票与 ETF/指数基金、个人理财与资产配置，关注真实可操作的投资机会与市场信号。"""
+READER_PROFILE = """一位身处中国、对国际形势几乎零基础的读者，想弄懂新闻的来龙去脉：
+· 国际政治 / 地缘：法国、欧洲、美国、中东、俄乌、亚太的政局、选举、抗议、财政危机、预算削减、外交博弈。
+· 宏观财经：通胀、利率、央行（美联储/欧央行）、国债、汇率、贸易战、关税，以及它们如何影响普通人的生活。
+· 科技与产业：AI、芯片、半导体、能源、电动车等与国家和产业竞争相关的科技新闻（不要显卡跑分、游戏评测这类消费向内容）。
+阅读习惯：每天愿意花 5-8 分钟，但看不懂也不爱看大段专业术语；希望每条都讲清「发生了什么→为什么→各方在争什么→接下来看什么」，语言通俗、能用具体例子和类比说明背景。
+"""
 
 # ═══════════════════════════════════════════════════
 #  生物前沿：专源 + 关键词（独立单槽，不混入上面的通用打分池）
@@ -445,7 +438,7 @@ TITLE_STOPWORDS = {
 #  GitHub 热榜板块（独立板块，每期 5 条，不参与主新闻打分竞争）
 # ═══════════════════════════════════════════════════
 GITHUB_ENABLED = True                          # 板块总开关
-GITHUB_MODEL = "deepseek-v4-flash"             # 中文一句话用 V4-Flash 思考模式
+GITHUB_MODEL = "deepseek-flash"             # 中文一句话用 V4-Flash 思考模式
 GITHUB_QUOTA = {"rising": 3, "veteran": 2}     # 黑马/老牌配比，和 = 5
 GITHUB_RISING_DAYS = 7                          # 黑马：created 近 N 天
 GITHUB_VETERAN_DAYS = 30                        # 老牌：pushed 近 N 天
